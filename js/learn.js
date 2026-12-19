@@ -1,5 +1,6 @@
 // What to learn: the course in order, people, official material. Anything here can be put into the study box.
 import { COURSE, PEOPLE, TRACKS } from './learn-data.js';
+import { PLAYS } from './lessons.js';
 import { get } from './store.js';
 import { readLink } from './inbox.js';
 import { $, el, toast, copyText, nav } from './ui.js';
@@ -28,8 +29,9 @@ const fold = (id, head, sub, ...body) => el('details', { className: 'card fold',
   el('summary', {}, el('b', {}, head), sub ? el('small', {}, sub) : null), ...body);
 
 function chapter(c, n) {
-  const key = 'course:' + c.id, line = lineFor(key);
+  const key = 'course:' + c.id, line = lineFor(key), play = PLAYS[c.id];
   return fold(c.id, `${n + 1}. ${c.t}`, line || c.ask, p('', c.sum),
+    play ? el('a', { className: 'playlink', href: `../kolong-arcade/#${play[0]}` }, el('b', {}, play[1] + ' 한 판'), el('span', {}, play[2])) : null,
     ...c.c.map(([idea, meaning, why]) => el('div', { className: 'idea' }, el('b', {}, idea), p('', meaning), p('muted', why))),
     el('h4', {}, '자주 하는 실수'), el('ul', {}, ...c.bad.map(b => el('li', {}, b))),
     el('h4', {}, '해 볼 것'), p('', c.make),

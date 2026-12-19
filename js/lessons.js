@@ -19,3 +19,8 @@ export const LESSONS = [
   ...g('race', '투자법 달리기', ['fee', '한 해 1%가 30년이면 26%']),
   ...g('run', '명품 오픈런', ['cash', '통장에 그대로 둔 100만 원']),
 ];
+// Course chapters that have an arcade game of their own: chapter id -> [game, its name, what it trains]
+export const PLAYS = {
+  ai: ['order', '시킨 대로 했는데요', '애매하게 시키면 코롱이가 말 그대로 해 버려요'],
+  safe: ['stamp', '묻지 마 결재', 'AI가 들고 온 명령을 읽고 승인할지 정해요'],
+};

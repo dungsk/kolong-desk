@@ -72,6 +72,7 @@
 .fold .btn{margin-top:12px}
 .idea{border-top:1px solid var(--line);padding:10px 0}
 .idea>b{color:var(--navy)}
+.playlink{display:block;background:#ffe9a0;color:var(--navy);border-radius:16px;padding:12px 16px;margin:12px 0;text-decoration:none;line-height:1.4}.playlink b{display:block;font-size:1.05rem}.playlink span{font-size:.9rem}
 .ask{padding:6px 0}
 .ask summary{cursor:pointer;line-height:1.5}
 .fold blockquote{margin:8px 0;padding:.6em .9em;background:var(--lav-soft);border-radius:14px}

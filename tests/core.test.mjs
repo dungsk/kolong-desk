@@ -4,7 +4,8 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import * as C from '../js/core.js';
 import { COURSE, PEOPLE, TRACKS } from '../js/learn-data.js';
-import { LESSONS } from '../js/lessons.js';
+import { LESSONS, PLAYS } from '../js/lessons.js';
+import { existsSync, readFileSync } from 'node:fs';
 
 const T = '2026-12-19';
 const todo = (n, o = {}) => ({ key: 'k' + n, order: n, state: 'todo', updated: n, ...o });
@@ -92,4 +93,8 @@ test('course data: ids are unique and stay, links are https, nothing personal', 
   const urls = [...PEOPLE.flatMap(g => g.p).flatMap(p => p.s.map(s => s[1])), ...TRACKS.flatMap(t => t.r.map(r => r[1]))];
   for (const u of urls) assert.match(u, /^https:\/\//, u);
   assert.doesNotMatch(JSON.stringify([COURSE, PEOPLE, TRACKS]), /이 PC|@gmail|C:\\/);
+});
+test('every chapter game exists in the arcade under that name', () => {
+  const dir = new URL('../../kolong-arcade/', import.meta.url);
+  for (const [id, [game, name]] of Object.entries(PLAYS)) { assert.ok(COURSE.some(c => c.id === id), id); if (existsSync(dir)) assert.ok(readFileSync(new URL('stats.html', dir), 'utf8').includes(`${game}:"${name}"`), game); }
 });
