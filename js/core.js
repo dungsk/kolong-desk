@@ -1,0 +1,58 @@
+// Pure logic. No DOM, no storage, no network: everything here is checked by tests/core.test.mjs.
+
+/* ---------- dates: 'YYYY-MM-DD' strings in local time ---------- */
+export const WD = '일월화수목금토';
+export const pad = n => String(n).padStart(2, '0');
+export const ymd = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+export const parse = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+export const today = () => ymd(new Date());
+export const addDays = (s, n) => { const d = parse(s); d.setDate(d.getDate() + n); return ymd(d); };
+export const weekStart = s => { const d = parse(s); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return ymd(d); }; // Monday
+export const monthDay = s => { const d = parse(s); return `${d.getMonth() + 1}월 ${d.getDate()}일`; };
+export const dateLabel = s => `${monthDay(s)} ${WD[parse(s).getDay()]}요일`;
+
+/* ---------- study: to watch -> one line -> look back 3 days later ---------- */
+export const WATCH_MAX = 10, REVIEW_DAYS = 3, LINE_MIN = 5;
+const newest = (a, b) => b.doneAt.localeCompare(a.doneAt) || b.updated - a.updated;
+// Nothing is refused when the list is full: what does not fit waits in "later" and moves up as items get done.
+export function studyLists(items, t) {
+  const todo = items.filter(i => i.state !== 'done').sort((a, b) => (a.order - b.order) || a.key.localeCompare(b.key));
+  const done = items.filter(i => i.state === 'done').sort(newest);
+  return { watch: todo.slice(0, WATCH_MAX), later: todo.slice(WATCH_MAX), due: done.filter(i => i.due && i.due <= t).reverse(), done };
+}
+export const lineOk = s => (s || '').trim().length >= LINE_MIN;
+export const finish = (item, line, t) => ({ ...item, state: 'done', line: line.trim(), draft: '', doneAt: t, due: addDays(t, REVIEW_DAYS), known: '' });
+export const review = (item, remembered, t) => ({ ...item, known: remembered ? t : '', due: remembered ? '' : addDays(t, REVIEW_DAYS) });
+export const frontOrder = items => Math.min(0, ...items.map(i => i.order || 0)) - 1;
+export const backOrder = items => Math.max(0, ...items.map(i => i.order || 0)) + 1;
+// what the meadow shows on its study button; it counts due ones itself, so it stays right on later days
+export const summary = items => ({ todo: items.filter(i => i.state !== 'done').length, due: items.filter(i => i.state === 'done' && i.due).map(i => i.due) });
+export function studySay({ watch, due, done }) {
+  if (due.length) return `복습할 게 ${due.length}개 있어. 먼저 떠올려 봐!`;
+  if (watch.length) return '하나만 보고 한 줄 쓰자';
+  return done.length ? '다 봤다! 새 링크를 붙여 넣어 줘' : '보고 싶은 유튜브 링크를 위에 붙여 넣어 줘';
+}
+
+/* ---------- memo ---------- */
+export function memoList(memos, query) {
+  const q = (query || '').trim().toLowerCase();
+  return memos.filter(m => !q || m.text.toLowerCase().includes(q)).sort((a, b) => (!!b.pin - !!a.pin) || (b.at - a.at));
+}
+
+/* ---------- sync: a collection is split into Drive files by fileOf(key, value) ---------- */
+export function itemsOfFile(map, f, fileOf) { const o = {}; for (const k in map) if (fileOf(k, map[k]) === f) o[k] = map[k]; return o; }
+// Last writer wins per item (a deletion is an item too: {deleted, updated}).
+// Mutates map. changed: local data took something from remote. push: remote lacks something newer we have.
+export function mergeFile(map, f, remote, fileOf) {
+  let changed = false, push = false;
+  for (const k in remote) {
+    const r = remote[k], l = map[k];
+    if (!r || typeof r.updated !== 'number') continue;
+    if (!l || r.updated > l.updated) { map[k] = r; changed = true; }
+    else if (l.updated > r.updated) push = true;
+  }
+  for (const k in map) if (fileOf(k, map[k]) === f && !(k in remote)) push = true;
+  return { changed, push };
+}
+
+export const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
