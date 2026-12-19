@@ -25,6 +25,7 @@ export const LESSONS = [
 ];
 // Course chapters that have an arcade game of their own: chapter id -> [game, its name, what it trains]
 export const PLAYS = {
+  base: ['pipe', '어디가 막혔지', '화면에서 누른 게 서버를 지나 창고까지 가는 길을 이어요'],
   problem: ['sniff', '돈 냄새 탐지기', '칭찬만 하는 사람과 이미 돈 쓰는 불편을 가려내요'],
   learn: ['plate', '까먹기 전에', '거의 까먹었을 때 다시 봐야 오래 남는다는 걸 접시로 해 봐요'],
   spec: ['boat', '욕심은 바다로', '꼭 필요한 기능 둘만 싣고 출시해요. 나머지는 바다로'],
