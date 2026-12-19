@@ -45,6 +45,11 @@ async function fillTitle(key) {
 }
 export const fillTitles = () => { if (navigator.onLine) items().filter(i => i.vid && !i.title).forEach(i => fillTitle(i.key)); };
 
+// ideas of the course I have seen through in 뻥 잡기, by id; kept on this device
+const SEEN = 'kolong-bluff-v1';
+export const seenThrough = () => { try { const s = JSON.parse(localStorage.getItem(SEEN)); return s && typeof s === 'object' && !Array.isArray(s) ? s : {}; } catch (e) { return {}; } };
+export function markSeen(id, ok) { const s = seenThrough(); if (ok) s[id] = 1; else delete s[id]; try { localStorage.setItem(SEEN, JSON.stringify(s)); } catch (e) { /* counts again next time */ } }
+
 // returns 'new', 'again' (moved to the front) or 'done' (already has its line)
 export function addLink(l) {
   const old = get('study', l.key);

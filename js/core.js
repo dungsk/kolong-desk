@@ -46,6 +46,16 @@ export function towerOf(items, t) {
 // things to outgrow, in cm
 export const TALL = [[3, '붕어빵 한 마리'], [11, '두루마리 휴지'], [23, '라면 냄비'], [45, '의자'], [72, '책상'], [100, '펭귄'], [180, '냉장고'], [300, '농구 골대'], [500, '기린'], [1000, '전봇대']];
 export function standsAs(cm) { const k = TALL.findLastIndex(x => x[0] <= cm), next = TALL[k + 1]; return { over: k < 0 ? '' : TALL[k][1], next: next ? next[1] : '', left: next ? Math.round((next[0] - cm) * 10) / 10 : 0 }; }
+// 뻥 잡기: ten ideas of the course, the ones not seen through yet first. About half are explained with the meaning of a neighbour in the same chapter.
+export function bluffDeck(course, known, rnd, n = 10) {
+  const mix = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const all = course.flatMap(c => c.c.map(([idea, meaning], i) => ({ id: `${c.id}:${idea}`, key: `course:${c.id}:q${100 + i}`, chapter: c, idea, meaning })));
+  const deck = [...mix(all.filter(x => !known[x.id])), ...mix(all.filter(x => known[x.id]))].slice(0, n), lies = Math.floor(n / 2) - 1 + Math.floor(rnd() * 3);
+  return mix(deck.map((x, i) => {
+    const { chapter, ...c } = x, others = chapter.c.filter(y => y[1] !== x.meaning); if (i >= lies || !others.length) return { ...c, title: chapter.t, bluff: false, says: x.meaning, real: x.idea };
+    const o = others[Math.floor(rnd() * others.length)]; return { ...c, title: chapter.t, bluff: true, says: o[1], real: o[0] };
+  }));
+}
 // what the meadow shows on its study button; it counts due ones itself, so it stays right on later days
 export const summary = items => ({ todo: items.filter(i => i.state !== 'done').length, due: items.filter(i => i.state === 'done' && i.due).map(i => i.due) });
 export function studySay({ watch, due, done }) {

@@ -6,6 +6,7 @@ import { readLink } from './inbox.js';
 import { $, el, toast, copyText, nav } from './ui.js';
 import { addLink, addCard, lineFor } from './shelf.js';
 import { today, REVIEW_DAYS } from './core.js';
+import { seenThrough } from './shelf.js';
 
 let tab = 'course';
 const openIds = new Set(); // folds stay open across redraws
@@ -52,6 +53,7 @@ const DRAW = {
   tracks: () => TRACKS.map(track),
 };
 export function render() {
+  { const all = COURSE.reduce((a, c) => a + c.c.length, 0), n = Math.min(all, Object.keys(seenThrough()).length); $('bluffSub').textContent = n ? `개념 ${all}개 중 ${n}개 간파` : '아는 척하는 코롱이를 잡아라'; }
   $('learnTabs').replaceChildren(...TABS.map(([id, name]) => el('button', { type: 'button', 'aria-pressed': String(tab === id), onclick: () => { tab = id; render(); } }, name)));
   $('learnList').replaceChildren(...DRAW[tab]());
 }

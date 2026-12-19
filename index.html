@@ -52,7 +52,17 @@
     <div id="pile"><p class="say" id="towerSay"></p><img id="towerDog" src="sprites/main.webp" alt=""><div id="stack"></div></div>
     <button type="button" class="btn" id="towerSend">내 지식 탑 보내기</button><p class="muted" id="towerNote">보내는 그림에는 책 제목이 안 나와요.</p>
   </section>
-  <section id="learnView" aria-label="배울 것" hidden><div class="seg" id="learnTabs"></div><div id="learnList"></div></section>
+  <section id="bluffView" aria-label="뻥 잡기" hidden>
+    <div class="bluffhead"><button type="button" class="btn plain small" id="bluffBack">‹ 배울 것</button><div id="bluffDots" aria-hidden="true"></div></div>
+    <div id="bluffGame">
+      <div id="podium"><p class="say" id="bluffSay"></p><div id="liar"><img id="bluffDog" src="sprites/main.webp" alt=""><i id="nose"></i></div></div>
+      <div id="claim"><h2 id="idea"></h2><p id="says"></p><div id="fuse" aria-hidden="true"><i></i></div></div>
+      <div id="verdict" class="verdict" role="status" hidden></div>
+      <div class="call" id="call"><button type="button" id="callLie">뻥이야!</button><button type="button" id="callTrue">맞는 말</button></div>
+    </div>
+    <div id="bluffEnd" hidden></div>
+  </section>
+  <section id="learnView" aria-label="배울 것" hidden><a class="bluffbar" href="#bluff"><img src="sprites/main.webp" alt=""><b>뻥 잡기</b><span id="bluffSub"></span></a><div class="seg" id="learnTabs"></div><div id="learnList"></div></section>
   <section id="detailView" aria-label="한 줄 정리" hidden></section>
   <nav id="tabs" aria-label="책상 화면"><button type="button" data-view="study">공부함</button><button type="button" data-view="memo">메모</button><button type="button" data-view="learn">배울 것</button></nav>
 </div>
