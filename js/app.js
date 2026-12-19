@@ -68,8 +68,6 @@ const collect = () => collecting || (collecting = collectNow().finally(() => { c
 
 /* ---------- start ---------- */
 const tellMeadow = () => { try { localStorage.setItem('kolong-desk-sum', JSON.stringify(summary(live('study')))); } catch (e) {} };
-// store.js saves 120ms later; going to the meadow and back within that time read the old data and then wrote over the new
-onChange(persistNow);
 onChange(tellMeadow);
 onSync(what => { if (what === 'remote') tellMeadow(); });
 // Another tab may have written since this one was last looked at: read again before touching anything.

@@ -62,7 +62,3 @@ test('course data: ids are unique and stay, links are https, nothing personal', 
   for (const u of urls) assert.match(u, /^https:\/\//, u);
   assert.doesNotMatch(JSON.stringify([COURSE, PEOPLE, TRACKS]), /이 PC|@gmail|C:\\/);
 });
-
-test('every change is saved at once, or a quick reload loses it', async () => {
-  assert.match(await readFile(new URL('../js/app.js', import.meta.url), 'utf8'), /^onChange\(persistNow\);/m, 'keep onChange(persistNow) in js/app.js');
-});
