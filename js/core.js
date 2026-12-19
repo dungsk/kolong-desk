@@ -85,6 +85,24 @@ export function serve(cases, what, min, at) {
 }
 export const wanted = cases => cases.filter((c, i) => !c.done && cases.findIndex(x => !x.done && deed(x.what) === deed(c.what)) === i);
 
+/* ---------- the weekly paper: counts only, from what the apps wrote down ----------
+   data: {bones: {paid: [id], pending: [{id}]}, focus: addFocus log, games: {day: won}, court: cases} */
+const isDay = s => /^\d{4}-\d{2}-\d{2}$/.test(s), arr = a => Array.isArray(a) ? a : [], obj = o => o && typeof o === 'object' && !Array.isArray(o) ? o : {};
+const dayIn = id => (String(id).match(/\d{4}-\d{2}-\d{2}/) || [''])[0], bonesOf = d => [...new Set([...arr(d.bones?.paid), ...arr(d.bones?.pending).map(p => p?.id)].filter(id => dayIn(id)))];
+export function weekNews(data, from) {
+  const week = Array.from({ length: 7 }, (_, i) => addDays(from, i)), to = week[6], inWeek = d => d >= from && d <= to, on = new Set();
+  const ids = bonesOf(data).filter(id => inWeek(dayIn(id))), n = re => ids.filter(id => re.test(id)).length; for (const id of ids) on.add(dayIn(id));
+  let min = 0, dolls = 0, won = 0; for (const [d, v] of Object.entries(obj(data.focus))) if (isDay(d) && inWeek(d)) { min += +v?.min || 0; dolls += +v?.dolls || 0; on.add(d); }
+  for (const [d, v] of Object.entries(obj(data.games))) if (isDay(d) && inWeek(d) && +v > 0) { won += +v; on.add(d); }
+  const when = ms => ms ? ymd(new Date(ms)) : '', court = arr(data.court).filter(c => c?.at), mine = court.filter(c => inWeek(when(c.at)));
+  for (const c of mine) on.add(when(c.at));
+  return { from, to, study: n(/^study:[^:]+:\d/), review: n(/^study:[^:]+:r/), diary: n(/^diary:/), walk: n(/^walk:/), med: n(/^med:/), jobs: n(/^arcade:/), min, dolls, won, trials: mine.length, freed: court.filter(c => c.done && inWeek(when(c.done))).length, wanted: wanted(mine).length, days: week.map(d => on.has(d)) };
+}
+export function firstWeek(data, t) {
+  const all = [...bonesOf(data).map(dayIn), ...Object.keys(obj(data.focus)).filter(isDay), ...Object.keys(obj(data.games)).filter(isDay), ...arr(data.court).filter(c => c?.at).map(c => ymd(new Date(c.at)))].filter(d => d <= t).sort();
+  return weekStart(all[0] || t);
+}
+
 /* ---------- memo ---------- */
 export function memoList(memos, query) {
   const q = (query || '').trim().toLowerCase();

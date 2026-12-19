@@ -8,11 +8,7 @@
 .card h3{margin:0 0 10px;font-family:var(--display);font-weight:700;font-size:1.15rem;color:var(--navy)}
 
 /* to the focus room */
-.focuslink{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:8px 16px;border-radius:20px;background:#21584f;color:#fff;text-decoration:none}
-.courtlink{background:#4a1d22;margin-top:-6px}
-.focuslink img{width:56px;height:56px;object-fit:contain}
-.focuslink b{display:block;font-size:1.1rem}
-.focuslink span{font-size:.92rem;color:#ffe9a0}
+.rooms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}.rooms a{border-radius:20px;padding:12px 6px 13px;text-align:center;text-decoration:none;color:#fff;line-height:1.3}.rooms img{display:block;height:56px;margin:0 auto 6px}.rooms b{display:block;font-size:1.05rem}.rooms span{font-size:.85rem}.rooms a:active{transform:scale(.98)}.focuslink{background:#21584f}.courtlink{background:#4a1d22}.rooms .newslink{background:#dddad2;color:#17181b}
 
 /* study box */
 #dueList{display:grid;gap:10px;margin-bottom:14px;position:relative;z-index:1}
