@@ -1,11 +1,27 @@
 // The links themselves, without a screen: adding them, naming them, reading the line. Used by the study and learn screens.
 import { get, live, put } from './store.js';
-import { today, frontOrder, backOrder } from './core.js';
+import { today, frontOrder, backOrder, takeCard } from './core.js';
+import { reward } from './bones.js';
 import { nav } from './ui.js';
 
 export const items = () => live('study');
 export const lineCount = () => items().filter(i => i.state === 'done').length;
 export const lineFor = key => { const i = get('study', key); return i && i.state === 'done' ? i.line : ''; };
+
+// bones for the meadow, a few times a day: the n-th one of a day has its own id, so it is paid once
+export function pay(tag, n, max, why, day, isThatDay) {
+  const count = items().filter(isThatDay).length;
+  if (count <= max) reward(`study:${day}:${tag}${count}`, n, why);
+}
+// questions picked from the course are not a finished study, so they must not use up the day's places
+export const payStudy = day => pay('', 50, 3, '공부 한 줄', day, i => i.doneAt === day && !/^course:.+:q\d+$/.test(i.key));
+
+// true when the question is new here
+export function addCard(card) {
+  const item = takeCard(get('study', card?.key), card, backOrder(items()));
+  if (item) put('study', card.key, item);
+  return !!item;
+}
 
 // the video's title, straight from YouTube; without it the card still works
 async function fillTitle(key) {

@@ -25,6 +25,19 @@ export const finish = (item, line, t) => ({ ...item, state: 'done', line: line.t
 export const review = (item, remembered, t) => ({ ...item, known: remembered ? t : '', due: remembered ? '' : addDays(t, REVIEW_DAYS) });
 export const frontOrder = items => Math.min(0, ...items.map(i => i.order || 0)) - 1;
 export const backOrder = items => Math.max(0, ...items.map(i => i.order || 0)) + 1;
+// A question with its answer, kept on another page (kolong-money) or from the course. It skips the writing
+// and goes straight to being asked again. null: nothing new, or not a card at all.
+const CARD = ['key', 'title', 'q', 'a', 'at'];
+export function takeCard(old, card, order) {
+  if (!card || CARD.some(k => typeof card[k] !== 'string' || !card[k]) || !/^\d{4}-\d{2}-\d{2}$/.test(card.at)) return null;
+  if (old && old.doneAt >= card.at) return null;
+  return { title: card.title, url: /^https?:\/\//.test(card.url) ? card.url : '', vid: '', q: card.q, line: card.a, draft: '', state: 'done',
+    added: old?.added || card.at, order: old?.order ?? order, doneAt: card.at, due: addDays(card.at, REVIEW_DAYS), known: '' };
+}
+export function nextLesson(lessons, items) {
+  const have = new Set(items.map(i => i.key)), left = lessons.filter(l => !have.has('money:' + l.id));
+  return { lesson: left[0], solved: lessons.length - left.length };
+}
 // what the meadow shows on its study button; it counts due ones itself, so it stays right on later days
 export const summary = items => ({ todo: items.filter(i => i.state !== 'done').length, due: items.filter(i => i.state === 'done' && i.due).map(i => i.due) });
 export function studySay({ watch, due, done }) {

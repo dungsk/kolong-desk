@@ -1,8 +1,8 @@
 // Network first for our own files, the cached copy when offline.
 // Google sign-in and Drive calls go to other origins and are not touched.
-const CACHE = 'kolong-desk-v4';
+const CACHE = 'kolong-desk-v5';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'css/base.css', 'css/app.css',
-  'js/app.js', 'js/config.js', 'js/core.js', 'js/ui.js', 'js/store.js', 'js/drive.js', 'js/shell.js', 'js/bones.js', 'js/inbox.js', 'js/shelf.js', 'js/study.js', 'js/memo.js', 'js/learn.js', 'js/learn-data.js',
+  'js/app.js', 'js/config.js', 'js/core.js', 'js/ui.js', 'js/store.js', 'js/drive.js', 'js/shell.js', 'js/bones.js', 'js/inbox.js', 'js/shelf.js', 'js/study.js', 'js/memo.js', 'js/learn.js', 'js/learn-data.js', 'js/lessons.js',
   ...['main', 'main-hearts', 'default', 'love', 'tired', 'front', 'lying', 'curious', 'surprised'].map(n => `sprites/${n}.webp`),
   'icon-180.png', 'icon-192.png', 'icon-512.png'];
 

@@ -4,7 +4,7 @@ import { sync, sync$, onSync } from './drive.js';
 import { summary, newId } from './core.js';
 import { readInput, peek, clear, isSend } from './inbox.js';
 import { $, toast, nav } from './ui.js';
-import { addLink, fillTitles } from './shelf.js';
+import { addLink, addCard, payStudy, fillTitles } from './shelf.js';
 import * as study from './study.js';
 import * as memo from './memo.js';
 import * as learn from './learn.js';
@@ -57,12 +57,19 @@ $('dropForm').addEventListener('submit', e => {
 });
 
 // Notes left in the meadow. Saved here first, removed from there after, so a crash in between loses nothing.
+// Questions kept on the article site wait in the same way, under their own name.
+const QUIZ = 'kolong-quiz';
+const keptCards = () => { try { const a = JSON.parse(localStorage.getItem(QUIZ)); return Array.isArray(a) ? a : []; } catch (e) { return []; } };
+const dropCards = taken => { const gone = new Set(taken.map(c => JSON.stringify(c))); try { localStorage.setItem(QUIZ, JSON.stringify(keptCards().filter(c => !gone.has(JSON.stringify(c))))); } catch (e) {} };
 let collecting = null;
 async function collectNow() {
-  const notes = peek();
-  if (!notes.length) return;
+  const notes = peek(), cards = keptCards();
+  if (!notes.length && !cards.length) return;
+  let got = 0;
+  for (const c of cards) if (addCard(c)) { got++; payStudy(c.at); }
   for (const n of notes) take(n.text, n.id, n.at || Date.now());
-  await persistNow(); clear(notes.map(n => n.id)); draw();
+  await persistNow(); clear(notes.map(n => n.id)); dropCards(cards); draw();
+  if (got) toast(`문제 ${got}개를 담았어요. 3일 뒤에 물어볼게요`, 3);
 }
 const collect = () => collecting || (collecting = collectNow().finally(() => { collecting = null; }));
 
@@ -77,7 +84,7 @@ async function comeBack() {
 }
 document.addEventListener('visibilitychange', comeBack);
 addEventListener('pageshow', e => { if (e.persisted) comeBack(); });
-addEventListener('storage', e => { if (e.key === 'kolong-inbox' && !document.hidden) collect(); });
+addEventListener('storage', e => { if ((e.key === 'kolong-inbox' || e.key === QUIZ) && !document.hidden) collect(); });
 
 await startShell({ render: draw, chip: study.chipText, onHide: () => { study.flush(); memo.flush(); } });
 await collect(); tellMeadow(); fillTitles();

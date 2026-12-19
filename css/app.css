@@ -14,6 +14,15 @@
 .duecard + .duecard{margin-top:0}
 .duecard b,.item b{font-weight:700;color:var(--navy)}
 .duecard .muted{margin:.4em 0 0}
+.ask1{margin:0 0 12px;font-weight:700;font-size:1.2rem;line-height:1.4;color:var(--navy);word-break:keep-all}
+#lesson{margin-bottom:14px}
+#lesson .muted{margin:.8em 0 0}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.step{display:block;padding:12px 14px;border-radius:16px;background:var(--lav-soft);text-decoration:none;color:var(--navy)}
+.step+.step{background:#ffe9a8}
+.step b,.step span{display:block}
+.step b{font-size:1.05rem}
+.step span{font-size:.88rem}
 .myline{margin:.5em 0 0;padding:.6em .8em;background:#fff;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere}
 .item{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:10px 0;cursor:pointer}
 .item:first-child{border-top:0}

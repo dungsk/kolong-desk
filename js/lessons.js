@@ -1,0 +1,13 @@
+// Money lessons in order: a game, then the 1-minute article (kolong-money/<id>.html) whose question comes back here.
+// tests/core.test.mjs checks that titles and games match the articles.
+const g = (game, name, ...posts) => posts.map(([id, title]) => ({ id, title, game, name }));
+export const LESSONS = [
+  ...g('stock', '어깨 걸어~', ['half', '반토막이 나면 얼마나 올라야 본전일까']),
+  ...g('house', '코롱이 임장', ['papers', '계약서에서 네 줄만 보자']),
+  ...g('race', '투자법 달리기', ['flat', '지수는 제자리인데 2배 상품은 왜 잃었을까']),
+  ...g('house', '코롱이 임장', ['movein', '전입신고는 왜 이사한 날 바로 할까']),
+  ...g('race', '투자법 달리기', ['race', '투자법 여섯 개를 2,131번 경주시켰다']),
+  ...g('stock', '어깨 걸어~', ['tendays', '12년 중에 딱 열흘을 쉬었더니']),
+  ...g('house', '코롱이 임장', ['twoyears', '1년 계약서를 써도 2년 살 수 있다']),
+  ...g('race', '투자법 달리기', ['split', '한 번에 살까, 나눠서 살까']),
+];

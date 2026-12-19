@@ -3,7 +3,8 @@ import { COURSE, PEOPLE, TRACKS } from './learn-data.js';
 import { get } from './store.js';
 import { readLink } from './inbox.js';
 import { $, el, toast, copyText, nav } from './ui.js';
-import { addLink, lineFor } from './shelf.js';
+import { addLink, addCard, lineFor } from './shelf.js';
+import { today, REVIEW_DAYS } from './core.js';
 
 let tab = 'course';
 const openIds = new Set(); // folds stay open across redraws
@@ -17,6 +18,12 @@ function keepBtn(url, title) {
   } }, has ? has.state === 'done' ? '정리함' : '담음' : '담기');
 }
 const link = (url, label, title) => el('div', { className: 'linkrow' }, el('a', { href: url, target: '_blank', rel: 'noopener' }, label), keepBtn(url, title));
+const askLater = card => {
+  const has = get('study', card.key);
+  return el('button', { type: 'button', className: 'chipbtn', disabled: !!has, onclick: e => {
+    addCard({ ...card, at: today() }); e.target.disabled = true; e.target.textContent = '담음'; toast(`${REVIEW_DAYS}일 뒤에 다시 물어볼게요`);
+  } }, has ? '담음' : `${REVIEW_DAYS}일 뒤에 또 물어봐 줘`);
+};
 const fold = (id, head, sub, ...body) => el('details', { className: 'card fold', open: openIds.has(id), ontoggle: e => { if (e.target.open) openIds.add(id); else openIds.delete(id); } },
   el('summary', {}, el('b', {}, head), sub ? el('small', {}, sub) : null), ...body);
 
@@ -27,7 +34,7 @@ function chapter(c, n) {
     el('h4', {}, '자주 하는 실수'), el('ul', {}, ...c.bad.map(b => el('li', {}, b))),
     el('h4', {}, '해 볼 것'), p('', c.make),
     el('button', { type: 'button', className: 'btn small plain', onclick: async () => toast(await copyText(c.prompt) ? 'AI에게 물을 말을 복사했어요' : '복사하지 못했어요') }, 'AI에게 물을 말 복사'),
-    el('h4', {}, '안 보고 답해 보기'), ...c.q.map(([q, a]) => el('details', { className: 'ask' }, el('summary', {}, q), p('', a))),
+    el('h4', {}, '안 보고 답해 보기'), ...c.q.map(([q, a], i) => el('details', { className: 'ask' }, el('summary', {}, q), p('', a), askLater({ key: `${key}:q${i}`, title: c.t, q, a, url: '' }))),
     el('button', { type: 'button', className: 'btn', onclick: () => { if (!line) addLink({ key, title: c.t }); nav.open(key, c.make); } }, line ? '내가 쓴 줄 보기' : '한 줄 쓰고 끝내기'));
 }
 const person = x => fold(x.n, x.n, x.w,
