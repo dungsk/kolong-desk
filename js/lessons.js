@@ -3,6 +3,7 @@
 const g = (game, name, ...posts) => posts.map(([id, title]) => ({ id, title, game, name }));
 export const LESSONS = [
   ...g('stock', '어깨 걸어~', ['half', '반토막이 나면 얼마나 올라야 본전일까']),
+  ...g('pay', '월급 지키기', ['leak', '줄줄 계산기']),
   ...g('house', '코롱이 임장', ['papers', '계약서에서 네 줄만 보자']),
   ...g('race', '투자법 달리기', ['flat', '지수는 제자리인데 2배 상품은 왜 잃었을까']),
   ...g('house', '코롱이 임장', ['movein', '전입신고는 왜 이사한 날 바로 할까']),
