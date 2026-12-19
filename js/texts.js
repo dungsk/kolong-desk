@@ -7,6 +7,7 @@ const DESK = [
   f => [f.diary && 24 + f.diary * 6, f.diary >= 5 ? `일기 ${f.diary}일치, 연필이 먼저 지쳤다` : `일기장에 ${f.diary}일이 남았다`, `이번 주 일기는 ${f.diary}일치. 무슨 내용인지 본지가 물었으나 코롱이는 입을 다물었다. 간식을 줘도 다물었다.`, '끝까지 말하지 않은 코롱이', 'main'],
   f => [f.freed && 60 + f.freed * 5, `미루던 일 ${f.freed}건 석방, 눈물의 재회`, `코롱 재판소에 갇혀 있던 할 일 ${f.freed}건이 죗값을 다 치르고 풀려났다. 판사 코롱은 "다시는 보지 말자"며 손을 흔들었다.`, '석방 소식에 놀란 판사', 'surprised'],
   f => [f.wanted && 26 + f.wanted * 4, `수배 중인 할 일 ${f.wanted}건, 제보 기다려`, `재판까지 받고 도망친 할 일이 ${f.wanted}건 있다. 멀리 가지 못했을 것으로 보인다. 보통 책상 위나 침대 밑에서 발견된다.`, '현장을 살피는 코롱이', 'surprised'],
+  f => [f.three && 28 + f.three * 5, `달력 ${f.three}장 뜯겨, 벽은 "시원하다"`, `작심삼일 클럽에서 이번 주에만 달력 ${f.three}장이 뜯겼다. 코롱이는 사흘만 하면 된다는 말에 가입했다가 또 사흘이 시작된 것을 알고 말을 잃었다.`, '또 사흘이라는 말을 들은 직후', 'surprised'],
   f => [f.jobs && 22 + f.jobs * 4, `오락실 알바 ${f.jobs}건 완수, 사장님은 어디에`, `오늘의 알바 전단지를 ${f.jobs}장 뜯어 갔다. 월급은 명품관으로 곧장 들어갔다고 한다.`, '면접 때 찍은 사진', 'main'],
   f => [f.won && 12 + f.won / 60, `게임으로 ${won(f.won)} 벌어, 본인은 "일이었다"`, `이번 주 오락실에서 번 월급이 ${won(f.won)}에 이른다. 놀았냐는 질문에는 "근무였다"고 잘라 말했다.`, '근무 중이던 코롱이', 'love'],
   f => [f.walk && 20 + f.walk * 3, `산책길에 발자국 ${f.walk}개`, `습관을 하나 할 때마다 코롱이가 한 걸음 걸었다. 모두 ${f.walk}걸음. 돌아오는 길은 안아 달라고 했다.`, '돌아오는 길, 이미 누웠다', 'lying'],
@@ -20,6 +21,7 @@ export function stories(f) {
 // small ads: the things I have not done this week
 const ADS = [
   [f => !f.min, { head: '사람 구함', body: '옆에 앉아만 있어 줄 분. 인형 눈은 강아지가 붙임', url: 'focus.html', act: '집중하러 가기' }],
+  [f => !f.three, { head: '회원 모집', body: '사흘 넘게 못 하는 분만 받습니다. 작심삼일 클럽', url: 'three.html', act: '가입하기' }],
   [f => !f.trials, { head: '자수 기간', body: '미룬 일 있으면 지금 오세요. 징역 10분부터', url: 'court.html', act: '재판소 가기' }],
   [f => !f.diary, { head: '빈 일기장 팝니다', body: '한 번도 안 쓴 새것. 펼친 흔적 없음', url: '../kolong-diary/', act: '한 줄 쓰기' }],
   [f => !f.jobs, { head: '알바 급구', body: '지하철 미는 일. 손가락만 있으면 됨', url: '../kolong-arcade/', act: '전단지 보기' }],

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>작심삼일 클럽</title>
+<meta name="description" content="사흘만 하면 성공이에요. 하루에 한 장씩 달력을 뜯고, 사흘이 되면 또 사흘">
+<meta property="og:title" content="작심삼일 클럽"><meta property="og:description" content="사흘만 하면 성공이에요. 하루에 한 장씩 달력을 뜯고, 사흘이 되면 또 사흘"><meta property="og:type" content="website"><meta property="og:url" content="https://dungsk.github.io/kolong-desk/three.html"><meta property="og:image" content="https://dungsk.github.io/kolong-desk/img/three-og.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1f4fd1">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="css/three.css">
+<script type="module" src="js/three.js"></script>
+</head>
+<body>
+<nav><a href="../kolong/">‹ 평원</a><a href="./">책상</a></nav>
+<header>
+  <h1>작심삼일 클럽</h1>
+  <div id="pad">
+    <i id="nail" aria-hidden="true"></i>
+    <div id="next" class="page" aria-hidden="true"><span class="date"></span><b class="num"></b><span class="unit"></span></div>
+    <button id="page" class="page" type="button"><span class="date"></span><b class="num"></b><span class="unit"></span><span class="what"></span><img src="sprites/main-hearts.webp" alt=""><q></q></button>
+    <i id="bind" aria-hidden="true"></i>
+  </div>
+  <p id="line" role="status"></p>
+</header>
+<main>
+  <button id="tear" type="button" hidden>오늘 했다, 뜯기</button>
+  <div id="after" hidden><button id="again" type="button">또 사흘</button><button id="other" type="button">딴 거 사흘</button></div>
+  <form id="form" autocomplete="off" hidden>
+    <label for="what">사흘만 해 볼 거 하나</label>
+    <input id="what" maxlength="16" placeholder="예: 물 한 잔 마시기" enterkeyhint="done">
+    <div id="picks" role="group" aria-label="골라 쓰기"></div>
+    <button id="go" type="submit">사흘만 하기</button>
+    <p id="warn" role="alert" hidden></p>
+  </form>
+  <section id="year"><h2 id="yearHead"></h2><p id="yearLine"></p><ol id="cells"></ol></section>
+  <section id="pastBox" hidden><h2>사흘씩 해낸 것</h2><ul id="past"></ul></section>
+  <div id="two"><button id="send" type="button">자랑하기</button><button id="change" type="button">바꾸기</button></div>
+  <p id="small">적은 내용은 이 기기에만 저장돼요. 하루쯤 빼먹어도 뜯은 장수는 안 사라져요.</p>
+</main>
+</body>
+</html>

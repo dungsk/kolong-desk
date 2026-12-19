@@ -85,6 +85,20 @@ export function serve(cases, what, min, at) {
 }
 export const wanted = cases => cases.filter((c, i) => !c.done && cases.findIndex(x => !x.done && deed(x.what) === deed(c.what)) === i);
 
+/* ---------- three days at a time: {what, days: [days torn in this pad], last, torn, sets: [[what, day it was filled]]} ---------- */
+export const PAD = 3, YEAR_SETS = 122; // 122 pads are 366 days
+// lost: how many pages the pad had when a day was missed. The pages stay counted in torn.
+export function padAt(s, t) {
+  const alive = s.days.length && s.days.at(-1) >= addDays(t, -1), n = alive ? s.days.length : 0;
+  return { n, page: Math.min(PAD, n + 1), done: s.last >= t, lost: alive ? 0 : s.days.length };
+}
+export function tearPage(s, t) {
+  const p = padAt(s, t); if (p.done) return { s, torn: false, full: false };
+  const days = [...(p.n ? s.days : []), t], full = days.length === PAD;
+  return { s: { ...s, days: full ? [] : days, last: t, torn: s.torn + 1, sets: full ? [...s.sets, [s.what, t]] : s.sets }, torn: true, full };
+}
+export const newThing = (s, what) => what === s.what ? s : { ...s, what, days: [], last: '' };
+
 /* ---------- the weekly paper: counts only, from what the apps wrote down ----------
    data: {bones: {paid: [id], pending: [{id}]}, focus: addFocus log, games: {day: won}, court: cases} */
 const isDay = s => /^\d{4}-\d{2}-\d{2}$/.test(s), arr = a => Array.isArray(a) ? a : [], obj = o => o && typeof o === 'object' && !Array.isArray(o) ? o : {};
@@ -96,7 +110,7 @@ export function weekNews(data, from) {
   for (const [d, v] of Object.entries(obj(data.games))) if (isDay(d) && inWeek(d) && +v > 0) { won += +v; on.add(d); }
   const when = ms => ms ? ymd(new Date(ms)) : '', court = arr(data.court).filter(c => c?.at), mine = court.filter(c => inWeek(when(c.at)));
   for (const c of mine) on.add(when(c.at));
-  return { from, to, study: n(/^study:[^:]+:\d/), review: n(/^study:[^:]+:r/), diary: n(/^diary:/), walk: n(/^walk:/), med: n(/^med:/), jobs: n(/^arcade:/), min, dolls, won, trials: mine.length, freed: court.filter(c => c.done && inWeek(when(c.done))).length, wanted: wanted(mine).length, days: week.map(d => on.has(d)) };
+  return { from, to, study: n(/^study:[^:]+:\d/), review: n(/^study:[^:]+:r/), diary: n(/^diary:/), walk: n(/^walk:/), med: n(/^med:/), jobs: n(/^arcade:/), three: n(/^three:/), min, dolls, won, trials: mine.length, freed: court.filter(c => c.done && inWeek(when(c.done))).length, wanted: wanted(mine).length, days: week.map(d => on.has(d)) };
 }
 export function firstWeek(data, t) {
   const all = [...bonesOf(data).map(dayIn), ...Object.keys(obj(data.focus)).filter(isDay), ...Object.keys(obj(data.games)).filter(isDay), ...arr(data.court).filter(c => c?.at).map(c => ymd(new Date(c.at)))].filter(d => d <= t).sort();
