@@ -139,4 +139,8 @@ export function mergeFile(map, f, remote, fileOf) {
   return { changed, push };
 }
 
+/* ---------- the year-end prizes ---------- */
+export const showYear = day => { const [y, m] = day.split('-').map(Number); return m <= 2 ? y - 1 : y; }; // the season runs into February
+export function pickWins(yes, rnd, n = 3) { const left = [...yes], out = []; while (left.length && out.length < n) out.push(left.splice(Math.floor(rnd() * left.length), 1)[0]); return out; }
+
 export const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);

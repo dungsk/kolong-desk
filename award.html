@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>코롱 연말 대상</title>
+<meta name="description" content="올해 저지른 일을 자수하면 상을 드려요. 친구한테 줄 상장도 만들 수 있어요">
+<meta property="og:title" content="코롱 연말 대상"><meta property="og:description" content="올해 저지른 일을 자수하면 상을 드려요. 친구한테 줄 상장도 만들 수 있어요"><meta property="og:type" content="website"><meta property="og:url" content="https://dungsk.github.io/kolong-desk/award.html"><meta property="og:image" content="https://dungsk.github.io/kolong-desk/img/award-og.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#4a0d1c">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="css/award.css">
+<script type="module" src="js/award.js"></script>
+</head>
+<body>
+<nav><a href="../kolong/">‹ 평원</a><a href="./">책상</a></nav>
+<div id="stage">
+  <div id="beam" aria-hidden="true"></div>
+  <header><h1>코롱 연말 대상</h1></header>
+  <div id="screen">
+    <div id="card" role="status"><small id="top"></small><b id="big"></b><p id="why"></p></div>
+    <div id="envelope" hidden aria-hidden="true"><i class="back"></i><i class="paper"></i><i class="front"></i><i class="flap"></i><i class="seal"></i></div>
+  </div>
+  <div id="host"><q id="say"></q><img id="dog" src="sprites/front.webp" alt="사회자 코롱이">
+    <svg viewBox="0 0 150 120" aria-hidden="true"><path d="M75 44C75 20 88 12 100 14" fill="none" stroke="#17121c" stroke-width="5" stroke-linecap="round"/><rect x="94" y="2" width="22" height="22" rx="11" transform="rotate(18 105 13)" fill="#cfd3de" stroke="#17121c" stroke-width="4"/><path d="M18 44H132L122 118H28Z" fill="#a8672f" stroke="#17121c" stroke-width="4" stroke-linejoin="round"/><path d="M10 36H140V50H10Z" fill="#c98445" stroke="#17121c" stroke-width="4" stroke-linejoin="round"/><path d="M56 78a9 9 0 1 1 6-11h26a9 9 0 1 1 6 11 9 9 0 1 1-6 11H62a9 9 0 1 1-6-11Z" fill="#ffd45c" stroke="#17121c" stroke-width="4" stroke-linejoin="round"/></svg></div>
+  <i class="drape l" aria-hidden="true"></i><i class="drape r" aria-hidden="true"></i><i id="valance" aria-hidden="true"></i>
+  <div id="crowd" aria-hidden="true"></div>
+</div>
+<div id="keys"></div>
+<main id="maker" hidden>
+  <canvas id="cert" width="1080" height="1350" role="img" aria-label="상장 미리 보기"></canvas>
+  <form id="form" autocomplete="off">
+    <div id="mineBox" hidden><h2>내가 받은 상</h2><div id="mine" class="picks"></div></div>
+    <h2>친구한테 줄 상</h2><div id="gifts" class="picks"></div>
+    <label for="to">받는 사람</label><input id="to" maxlength="12" placeholder="이름이나 별명" enterkeyhint="done">
+    <label for="title">상 이름</label><input id="title" maxlength="14" placeholder="직접 지어도 돼요" enterkeyhint="done">
+    <label for="reason">상 주는 이유</label><textarea id="reason" maxlength="90" rows="3" placeholder="왜 주는지 한두 문장"></textarea>
+    <div id="two"><button id="send" type="submit">상장 보내기</button><button id="keep" type="button">그림 저장</button></div>
+    <p id="small">적은 이름과 글은 서버로 보내지 않아요. 상장 그림은 이 기기에서 만들어요.</p>
+  </form>
+</main>
+</body>
+</html>
