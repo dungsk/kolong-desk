@@ -19,7 +19,7 @@ nav.show = v => {
   if (v !== 'detail') { study.closeItem(); history.replaceState(null, '', '#' + v); }
   view = v; draw(); scrollTo(0, 0);
 };
-nav.open = study.openItem; nav.refresh = () => draw();
+nav.open = study.openItem; nav.refresh = () => { study.showTitle(); draw(); };
 function draw() {
   for (const v of VIEWS) $(v + 'View').hidden = v !== view;
   $('dropForm').hidden = view === 'detail' || view === 'learn';

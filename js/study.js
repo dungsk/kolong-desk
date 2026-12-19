@@ -16,6 +16,11 @@ export const flush = () => {
   const box = $('lineBox'), it = openKey && get('study', openKey);
   if (box && it && it.state !== 'done' && (it.draft || '') !== box.value) put('study', openKey, { ...it, draft: box.value });
 };
+// the title can arrive after the item was opened
+export function showTitle() {
+  const box = document.querySelector('#detailView .titlebox'), it = openKey && get('study', openKey);
+  if (box && it && !box.value && document.activeElement !== box) box.value = it.title || '';
+}
 export function closeItem() { flush(); openKey = null; $('detailView').replaceChildren(); }
 
 // bones for the meadow, a few times a day: the n-th one today has its own id, so it is paid once
