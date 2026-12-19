@@ -143,4 +143,8 @@ export function mergeFile(map, f, remote, fileOf) {
 export const showYear = day => { const [y, m] = day.split('-').map(Number); return m <= 2 ? y - 1 : y; }; // the season runs into February
 export function pickWins(yes, rnd, n = 3) { const left = [...yes], out = []; while (left.length && out.length < n) out.push(left.splice(Math.floor(rnd() * left.length), 1)[0]); return out; }
 
+/* ---------- the new-year bingo: a 4 by 4 sheet, cells 0 to 15 ---------- */
+export const goalYear = day => { const [y, m] = day.split('-').map(Number); return m === 12 ? y + 1 : y; };
+export const bingoLines = (on, n = 4) => { const has = new Set(on), k = [...Array(n).keys()]; return [...k.map(r => k.map(c => r * n + c)), ...k.map(c => k.map(r => r * n + c)), k.map(i => i * (n + 1)), k.map(i => (i + 1) * (n - 1))].filter(l => l.every(i => has.has(i))); };
+
 export const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);

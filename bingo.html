@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>새해 빙고</title>
+<meta name="description" content="하기 쉬운 다짐 열여섯 개로 채우는 빙고판. 하나 할 때마다 도장 쾅">
+<meta property="og:title" content="새해 빙고"><meta property="og:description" content="하기 쉬운 다짐 열여섯 개로 채우는 빙고판. 하나 할 때마다 도장 쾅"><meta property="og:type" content="website"><meta property="og:url" content="https://dungsk.github.io/kolong-desk/bingo.html"><meta property="og:image" content="https://dungsk.github.io/kolong-desk/img/bingo-og.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffb26b">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="css/bingo.css">
+<script type="module" src="js/bingo.js"></script>
+</head>
+<body>
+<nav><a href="../kolong/">‹ 평원</a><a href="./">책상</a></nav>
+<header>
+  <i id="sun" aria-hidden="true"></i>
+  <div id="sheep"><img src="sprites/main.webp" alt="뿔을 단 코롱이"><svg viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke-linecap="round"><path id="hornL" d="M52 62C30 46 8 62 12 86c3 18 24 20 30 6 4-10-6-18-13-12" stroke="#17305a" stroke-width="21"/><path d="M52 62C30 46 8 62 12 86c3 18 24 20 30 6 4-10-6-18-13-12" stroke="#e8b45c" stroke-width="14"/><path d="M40 52l-5 11M24 54l1 12M11 68l10 6M13 92l10-5M28 103l1-11" stroke="#a9752a" stroke-width="3"/><path d="M146 58c22-18 46-4 43 21-2 18-23 22-31 8-5-9 4-18 12-13" stroke="#17305a" stroke-width="21"/><path d="M146 58c22-18 46-4 43 21-2 18-23 22-31 8-5-9 4-18 12-13" stroke="#e8b45c" stroke-width="14"/><path d="M158 47l6 11M175 47l-1 12M189 61l-10 6M188 85l-10-5M174 97l-2-11" stroke="#a9752a" stroke-width="3"/></g></svg></div>
+  <q id="say"></q>
+  <h1><span id="yr"></span> 새해 빙고</h1>
+</header>
+<main>
+  <p id="line" role="status"></p>
+  <div id="sheet"><ol id="board"></ol></div>
+  <form id="form" autocomplete="off" hidden>
+    <label for="goal">이 칸에 적을 것</label>
+    <input id="goal" maxlength="16" enterkeyhint="done">
+    <div class="two"><button type="submit">이걸로</button><button id="other" type="button" class="soft">다른 거 뽑기</button></div>
+  </form>
+  <div id="note" hidden><p></p><button id="unstamp" type="button" class="soft">도장 지우기</button></div>
+  <div id="start" class="two"><button id="fix" type="button">이 판으로 하기</button><button id="mix" type="button" class="soft">싹 다시 뽑기</button></div>
+  <div id="after" class="two" hidden><button id="send" type="button">빙고판 보내기</button><button id="edit" type="button" class="soft">칸 바꾸기</button></div>
+  <p id="small">빙고판은 이 기기에만 저장돼요. 1년 동안 아무 때나 와서 찍으면 돼요.</p>
+</main>
+</body>
+</html>
