@@ -46,6 +46,32 @@ export function studySay({ watch, due, done }) {
   return done.length ? '다 봤다! 새 링크를 붙여 넣어 줘' : '보고 싶은 유튜브 링크를 위에 붙여 넣어 줘';
 }
 
+/* ---------- focus: Korong glues eyes on dolls while I work ---------- */
+export const DOLL_SEC = 10, FOCUS_PAID = 4; // paid sessions a day (the mall knows the same number)
+export const dolls = sec => Math.floor(Math.max(0, sec) / DOLL_SEC);
+// run, in ms: {start, total, paused, pausedAt, away, awayAt}. Seconds come back.
+// A pause stops the clock. Being away does not, but nothing gets made meanwhile.
+export function focusAt(run, now) {
+  const end = run.start + run.paused + run.total, t = Math.min(run.pausedAt || now, end), gone = run.away + (run.awayAt ? Math.max(0, t - run.awayAt) : 0);
+  const passed = Math.max(0, t - run.start - run.paused);
+  return { left: (run.total - passed) / 1000, worked: Math.max(0, passed - gone) / 1000, total: run.total / 1000 };
+}
+export function backLine(sec) {
+  const m = Math.floor(sec / 60);
+  return m < 1 ? `${Math.round(sec)}초 동안 어디 갔었어?` : m < 10 ? `${m}분 딴짓했지? 인형이 기다렸어` : `${m}분이나! 혼자 퇴근할 뻔했잖아`;
+}
+// log: {day: {min, dolls, n}}; n counts whole sessions, the last 60 days with work are kept
+export function addFocus(log, day, { min, dolls: made, whole }) {
+  const d = log[day] || { min: 0, dolls: 0, n: 0 }, next = { ...log, [day]: { min: d.min + min, dolls: d.dolls + made, n: d.n + (whole ? 1 : 0) } };
+  const old = Object.keys(next).filter(k => k !== 'before').sort().slice(0, -60); let before = next.before || 0;
+  for (const k of old) { before += next[k].dolls; delete next[k]; }
+  return before ? { ...next, before } : next;
+}
+export function focusWeek(log, t) {
+  const from = weekStart(t), days = Array.from({ length: 7 }, (_, i) => { const day = addDays(from, i); return { day, min: log[day]?.min || 0 }; });
+  return { days, min: days.reduce((a, d) => a + d.min, 0), made: Object.entries(log).reduce((a, [k, v]) => a + (k === 'before' ? v : v.dolls), 0) };
+}
+
 /* ---------- memo ---------- */
 export function memoList(memos, query) {
   const q = (query || '').trim().toLowerCase();

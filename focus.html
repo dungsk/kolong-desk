@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>코롱이랑 집중</title>
+<meta name="description" content="내가 집중하는 동안 코롱이는 옆에서 인형 눈을 붙여요">
+<meta property="og:title" content="코롱이랑 집중"><meta property="og:description" content="내가 집중하는 동안 코롱이는 옆에서 인형 눈을 붙여요"><meta property="og:url" content="https://dungsk.github.io/kolong-desk/focus.html">
+<meta name="theme-color" content="#21584f">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="css/focus.css">
+<script type="module" src="js/focus.js"></script>
+</head>
+<body>
+<canvas id="view" role="img" aria-label="코롱이가 책상에서 인형 눈을 붙이는 모습"></canvas>
+<div id="top"><a href="../kolong/">‹ 평원</a><span id="made"></span><a href="./">책상</a></div>
+<div id="time"><p id="clock" role="timer">25:00</p><p id="goal"></p></div>
+<p id="say" hidden></p>
+<section id="setup">
+  <input id="what" maxlength="24" placeholder="뭐 할 거야? (안 적어도 돼)" aria-label="할 일" enterkeyhint="go" autocomplete="off">
+  <div id="mins" role="group" aria-label="시간"></div>
+  <button id="go" type="button">시작</button>
+  <label id="freeRow"><input type="checkbox" id="free"><span>다른 창에서 공부해요<small>끄면, 이 화면을 떠날 때 코롱이도 일을 멈춰요</small></span></label>
+  <div id="log"><p id="weekSum"></p><div id="week"></div></div>
+</section>
+<div id="ctl" hidden><button id="pause" type="button">잠깐 멈춤</button><button id="stop" type="button">그만할래</button></div>
+<section id="done" hidden role="status"><h2 id="doneHead"></h2><p id="doneText"></p><p id="donePay"></p><a id="rest" href="../kolong-meditation/meong.html">5분 멍 때리고 오기</a><button id="again" type="button">한 판 더</button></section>
+</body>
+</html>

@@ -7,6 +7,12 @@
 #dropBtn{flex:none;min-height:48px;padding:.4em 1.1em}
 .card h3{margin:0 0 10px;font-family:var(--display);font-weight:700;font-size:1.15rem;color:var(--navy)}
 
+/* to the focus room */
+.focuslink{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:8px 16px;border-radius:20px;background:#21584f;color:#fff;text-decoration:none}
+.focuslink img{width:56px;height:56px;object-fit:contain}
+.focuslink b{display:block;font-size:1.1rem}
+.focuslink span{font-size:.92rem;color:#ffe9a0}
+
 /* study box */
 #dueList{display:grid;gap:10px;margin-bottom:14px;position:relative;z-index:1}
 #dueList:empty{display:none}
