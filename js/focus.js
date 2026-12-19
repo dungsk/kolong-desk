@@ -1,6 +1,6 @@
 // 코롱이랑 집중: I work, and beside me Korong glues eyes on dolls, one doll every 10 seconds.
 // He stops when I leave the page. The rules are in core.js; this file draws and listens.
-import { DOLL_SEC, FOCUS_PAID, dolls, focusAt, backLine, addFocus, focusWeek, today, WD, parse } from './core.js';
+import { DOLL_SEC, FOCUS_PAID, dolls, focusAt, backLine, addFocus, focusWeek, serve, today, WD, parse } from './core.js';
 import { reward } from './bones.js';
 
 const $ = id => document.getElementById(id);
@@ -120,8 +120,9 @@ function end(whole) {
   const t = at(), made = dolls(t.worked), min = Math.floor(t.worked / 60), goal = run.goal, gone = Math.round((t.total - t.left - t.worked) / 60); kept = { made, count: dolls(t.total) }; run = null; hop = null; save(RUN, null); wake?.release?.(); wake = null;
   let pay = '';
   if (min >= 1) { const d = today(), log = addFocus(load(LOG, {}), d, { min, dolls: made, whole: whole && t.worked >= t.total * .8 }); save(LOG, log); const n = log[d].n; if (whole && t.worked >= t.total * .8) pay = n <= FOCUS_PAID && reward(`focus:${d}:${n}`, 10, '집중 한 판') ? '월급 200원, 뼈다귀 10개' : '오늘 품삯은 다 받았어'; }
+  const court = whole && t.worked >= t.total * .8 ? serve(load('kolong-court-v1', []), goal, Math.round(t.total / 60), Date.now()) : { freed: 0 }; if (court.freed) save('kolong-court-v1', court.cases);
   show(); if (whole) bell(); pose = made ? 'main-hearts' : 'tired'; poseT = 6; seen = made; $('setup').hidden = true;
-  $('doneHead').textContent = made ? `인형 ${made}개 완성` : '인형은 다음에 만들자'; $('doneText').textContent = whole ? (gone >= 1 ? `${gone}분은 딴 데 가 있었네. 그래도 끝까지 왔다` : goal ? `"${goal}" 하느라 고생했어` : '한 번도 안 나갔다. 대단해') : min ? `${min}분 집중했어. 여기까지도 좋아` : '1분이 안 돼서 적지는 않았어'; $('donePay').textContent = pay; $('donePay').hidden = !pay; $('rest').hidden = !whole; $('done').hidden = false; $('again').focus({ preventScroll: true });
+  $('doneHead').textContent = court.freed ? '석방!' : made ? `인형 ${made}개 완성` : '인형은 다음에 만들자'; $('doneText').textContent = court.freed ? `"${goal}" 죗값을 다 치렀다. 인형 ${made}개는 덤` : whole ? (gone >= 1 ? `${gone}분은 딴 데 가 있었네. 그래도 끝까지 왔다` : goal ? `"${goal}" 하느라 고생했어` : '한 번도 안 나갔다. 대단해') : min ? `${min}분 집중했어. 여기까지도 좋아` : '1분이 안 돼서 적지는 않았어'; $('donePay').textContent = pay; $('donePay').hidden = !pay; $('rest').hidden = !whole; $('done').hidden = false; $('again').focus({ preventScroll: true });
 }
 $('go').addEventListener('click', begin); $('pause').addEventListener('click', pause); $('again').addEventListener('click', () => { kept = { made: 0, count: 0 }; seen = 0; show(); });
 let sure = 0; $('stop').addEventListener('click', () => { if (Date.now() - sure < 3000) { $('stop').textContent = '그만할래'; sure = 0; end(false); } else { sure = Date.now(); $('stop').textContent = '정말? 한 번 더'; setTimeout(() => { $('stop').textContent = '그만할래'; }, 3000); } });
@@ -151,5 +152,7 @@ function frame(now) {
 // a phone may throw the page away while I am gone: pick the session up again
 run = load(RUN, null); if (run && !(run.total > 0 && run.start > 0)) run = null;
 if (run) { seen = dolls(at().worked); if (!run.awayAt && !run.pausedAt && !run.free) run.awayAt = Date.now(); if (at().left > 0) { back(); } }
+// sent here by the court (court.js) with the thing to do and the minutes
+const sent = new URLSearchParams(location.hash.slice(1)); if (!run && [10, 25, 50].includes(+sent.get('min'))) { pick = +sent.get('min'); $('what').value = (sent.get('what') || '').slice(0, 24); history.replaceState(null, '', location.pathname); }
 size(); show(); tick(); requestAnimationFrame(frame); document.fonts?.ready.then(() => { still = null; });
 window.focusRoom = { skip: sec => { if (run) { run.start -= sec * 1000; if (run.awayAt) run.awayAt -= sec * 1000; } }, away: left, back, get run() { return run; }, at }; // for tests and the console

@@ -9,6 +9,7 @@
 
 /* to the focus room */
 .focuslink{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:8px 16px;border-radius:20px;background:#21584f;color:#fff;text-decoration:none}
+.courtlink{background:#4a1d22;margin-top:-6px}
 .focuslink img{width:56px;height:56px;object-fit:contain}
 .focuslink b{display:block;font-size:1.1rem}
 .focuslink span{font-size:.92rem;color:#ffe9a0}

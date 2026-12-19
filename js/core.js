@@ -72,6 +72,19 @@ export function focusWeek(log, t) {
   return { days, min: days.reduce((a, d) => a + d.min, 0), made: Object.entries(log).reduce((a, [k, v]) => a + (k === 'before' ? v : v.dolls), 0) };
 }
 
+/* ---------- court: things I put off. A case is {what, why, min, at, done}, newest first ---------- */
+const TERMS = [10, 25, 50], deed = s => String(s || '').replace(/\s+/g, ' ').trim();
+const open = (cases, what) => cases.filter(c => !c.done && deed(c.what) === deed(what));
+export const sentence = (cases, what) => TERMS[Math.min(open(cases, what).length, TERMS.length - 1)]; // longer for every time I ran away from the same thing
+export const tryCase = (cases, { what, why, at }) => [{ what: deed(what), why, min: sentence(cases, what), at, done: 0 }, ...cases].slice(0, 40);
+// a session about that thing pays for all its cases at once, if it is as long as the newest sentence
+export function serve(cases, what, min, at) {
+  const mine = deed(what) ? open(cases, what) : [];
+  if (!mine.length || min < mine[0].min) return { cases, freed: 0 };
+  return { cases: cases.map(c => mine.includes(c) ? { ...c, done: at } : c), freed: mine.length };
+}
+export const wanted = cases => cases.filter((c, i) => !c.done && cases.findIndex(x => !x.done && deed(x.what) === deed(c.what)) === i);
+
 /* ---------- memo ---------- */
 export function memoList(memos, query) {
   const q = (query || '').trim().toLowerCase();

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>코롱 재판소</title>
+<meta name="description" content="미룬 일과 핑계를 말하면 판사 코롱이가 판결해 드려요. 죗값은 딱 10분">
+<meta property="og:title" content="코롱 재판소"><meta property="og:description" content="미룬 일과 핑계를 말하면 판사 코롱이가 판결해 드려요. 죗값은 딱 10분"><meta property="og:type" content="website"><meta property="og:url" content="https://dungsk.github.io/kolong-desk/court.html"><meta property="og:image" content="https://dungsk.github.io/kolong-desk/img/court-og.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#4a1d22">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="css/court.css">
+<script type="module" src="js/court.js"></script>
+</head>
+<body>
+<nav><a href="../kolong/">‹ 평원</a><a href="./">책상</a></nav>
+<div id="room">
+  <button id="judge" type="button" aria-label="망치 두드리기">
+    <span id="who"><img class="dog" src="sprites/main.webp" alt=""><img src="img/robe.svg" alt=""></span>
+    <img id="gavel" src="img/gavel.svg" alt=""><span id="bang" aria-hidden="true"></span>
+    <span id="bench"><b>판사 코롱</b><small>가발 아님</small></span>
+  </button>
+  <p id="line" role="status"></p>
+</div>
+<main>
+  <form id="file" autocomplete="off">
+    <h1>코롱 재판소</h1>
+    <label for="what">뭘 미뤘습니까?</label><input id="what" maxlength="24" placeholder="예: 영어 단어 30개" enterkeyhint="next">
+    <p id="whyHead">왜 그랬습니까?</p><div id="whys" role="group" aria-labelledby="whyHead"></div>
+    <button id="open" type="submit">재판 시작</button>
+    <p id="warn" role="alert" hidden></p>
+  </form>
+  <section id="verdict" hidden>
+    <article id="paper"><h2>판결문</h2><dl><dt>죄명</dt><dd id="crime"></dd><dt>핑계</dt><dd id="plea"></dd><dt>판결</dt><dd id="term"></dd></dl><p id="reason"></p><b id="stamp" aria-hidden="true">유죄</b></article>
+    <a id="pay">지금 죗값 치르기</a>
+    <div id="two"><button id="send" type="button">판결문 보내기</button><button id="flee" type="button">도망가기</button></div>
+  </section>
+  <section id="wantedBox" hidden><h2>지명 수배</h2><ul id="wanted"></ul></section>
+  <p id="small">적은 내용은 이 기기에만 저장돼요. 진짜 재판이 아니에요.</p>
+</main>
+</body>
+</html>
