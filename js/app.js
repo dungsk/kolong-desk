@@ -8,22 +8,24 @@ import { addLink, addCard, payStudy, fillTitles } from './shelf.js';
 import * as study from './study.js';
 import * as memo from './memo.js';
 import * as learn from './learn.js';
+import * as tower from './tower.js';
 import { startShell } from './shell.js';
 
 /* ---------- screens ---------- */
-const VIEWS = ['study', 'memo', 'learn', 'detail'], DRAW = { study: study.render, memo: memo.render, learn: learn.render };
+const VIEWS = ['study', 'memo', 'learn', 'tower', 'detail'], DRAW = { study: study.render, memo: memo.render, learn: learn.render, tower: tower.render };
 const asked = () => { const v = location.hash.slice(1); return Object.hasOwn(DRAW, v) ? v : null; };
 let view = asked() || 'study';
 nav.show = v => {
   if (view === 'memo') memo.closeEdit();
   if (v !== 'detail') { study.closeItem(); history.replaceState(null, '', '#' + v); }
+  if (v === 'tower') tower.enter();
   view = v; draw(); scrollTo(0, 0);
 };
 nav.open = study.openItem; nav.refresh = () => { study.showTitle(); draw(); };
 function draw() {
   for (const v of VIEWS) $(v + 'View').hidden = v !== view;
-  $('dropForm').hidden = view === 'detail' || view === 'learn';
-  const tab = view === 'detail' ? 'study' : view;
+  $('dropForm').hidden = view !== 'study' && view !== 'memo';
+  const tab = view === 'detail' || view === 'tower' ? 'study' : view;
   for (const b of $('tabs').children) if (b.dataset.view === tab) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
   if (DRAW[view] && !(view === 'memo' && memo.isEditing())) DRAW[view](); // never redraw over something being typed
 }

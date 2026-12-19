@@ -1,9 +1,9 @@
 // The study box: links to watch, the one line that finishes each, and looking back 3 days later.
 import { SP } from './config.js';
 import { get, put, remove } from './store.js';
-import { items, lineCount, pay, payStudy } from './shelf.js';
+import { items, lineCount, payStudy, lookedBack } from './shelf.js';
 import { LESSONS } from './lessons.js';
-import { today, monthDay, studyLists, studySay, lineOk, finish, review, frontOrder, nextLesson, LINE_MIN, REVIEW_DAYS } from './core.js';
+import { today, monthDay, studyLists, studySay, lineOk, finish, frontOrder, nextLesson, towerOf, LINE_MIN, REVIEW_DAYS } from './core.js';
 import { $, el, toast, twoTap, nav } from './ui.js';
 
 const shortUrl = u => { try { const x = new URL(u); return x.hostname.replace(/^www\./, '') + (x.pathname.length > 1 ? x.pathname : ''); } catch (e) { return u; } };
@@ -68,8 +68,7 @@ export function openItem(key, about) {
 const peeked = new Set(); // reviews whose line is already shown
 function dueCard(i) {
   const answer = ok => {
-    put('study', i.key, review(get('study', i.key), ok, today())); peeked.delete(i.key);
-    if (ok) pay('r', 20, 2, '복습', today(), x => x.known === today());
+    lookedBack(i.key, ok); peeked.delete(i.key);
     toast(ok ? '이제 네 거야!' : `괜찮아. ${REVIEW_DAYS}일 뒤에 또 보자`); render();
   };
   const btn = (label, cls, fn) => el('button', { type: 'button', className: 'btn small' + cls, onclick: fn }, label);
@@ -95,6 +94,7 @@ function lessonCard() {
 }
 
 export function render() {
+  { const { books, cm, due } = towerOf(items(), today()); $('towerSub').textContent = !books.length ? '한 줄 쓰면 책 한 권' : due ? `${books.length}권, ${due}권이 삐져나옴` : `${books.length}권, ${cm}cm`; }
   const l = studyLists(items(), today());
   $('studyImg').src = l.due.length ? SP.curious : l.watch.length ? SP.main : SP.lying;
   $('studySay').textContent = studySay(l);

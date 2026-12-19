@@ -1,6 +1,6 @@
 // The links themselves, without a screen: adding them, naming them, reading the line. Used by the study and learn screens.
 import { get, live, put } from './store.js';
-import { today, frontOrder, backOrder, takeCard } from './core.js';
+import { today, frontOrder, backOrder, takeCard, review } from './core.js';
 import { reward } from './bones.js';
 import { nav } from './ui.js';
 
@@ -15,6 +15,12 @@ export function pay(tag, n, max, why, day, isThatDay) {
 }
 // questions picked from the course are not a finished study, so they must not use up the day's places
 export const payStudy = day => pay('', 50, 3, '공부 한 줄', day, i => i.doneAt === day && !/^course:.+:q\d+$/.test(i.key));
+
+// looked back at a line: remembered, or ask me again in three days
+export function lookedBack(key, ok) {
+  put('study', key, review(get('study', key), ok, today()));
+  if (ok) pay('r', 20, 2, '복습', today(), x => x.known === today());
+}
 
 // true when the question is new here
 export function addCard(card) {

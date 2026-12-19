@@ -36,7 +36,7 @@
 
   <section id="studyView" aria-label="공부함">
     <div class="hello"><img id="studyImg" alt=""><p class="say" id="studySay"></p></div>
-    <div class="rooms"><a class="awardlink" href="award.html"><img src="sprites/love.webp" alt=""><b>연말 대상</b><span>상장 받기</span></a><a class="bingolink" href="bingo.html"><img src="sprites/front.webp" alt=""><b>새해 빙고</b><span>도장 쾅 찍기</span></a><a class="focuslink" href="focus.html"><img src="sprites/main.webp" alt=""><b>집중</b><span>눈 붙이기</span></a><a class="courtlink" href="court.html"><img src="sprites/surprised.webp" alt=""><b>재판소</b><span>미룬 일 자수</span></a><a class="threelink" href="three.html"><img src="sprites/main-hearts.webp" alt=""><b>작심삼일</b><span>사흘만 하기</span></a><a class="newslink" href="news.html"><img src="sprites/curious.webp" alt=""><b>코롱 일보</b><span>이번 주 1면</span></a></div>
+    <div class="rooms"><a class="towerlink" href="#tower"><i aria-hidden="true"></i><img src="sprites/main.webp" alt=""><b>지식 탑</b><span id="towerSub">한 줄 쓰면 책 한 권</span></a><a class="awardlink" href="award.html"><img src="sprites/love.webp" alt=""><b>연말 대상</b><span>상장 받기</span></a><a class="bingolink" href="bingo.html"><img src="sprites/front.webp" alt=""><b>새해 빙고</b><span>도장 쾅 찍기</span></a><a class="focuslink" href="focus.html"><img src="sprites/main.webp" alt=""><b>집중</b><span>눈 붙이기</span></a><a class="courtlink" href="court.html"><img src="sprites/surprised.webp" alt=""><b>재판소</b><span>미룬 일 자수</span></a><a class="threelink" href="three.html"><img src="sprites/main-hearts.webp" alt=""><b>작심삼일</b><span>사흘만 하기</span></a><a class="newslink" href="news.html"><img src="sprites/curious.webp" alt=""><b>코롱 일보</b><span>이번 주 1면</span></a></div>
     <div id="dueList"></div>
     <div class="card" id="lesson" hidden></div>
     <div class="card"><h3 id="watchTitle"></h3><div id="watchList"></div>
@@ -46,6 +46,11 @@
   <section id="memoView" aria-label="메모" hidden>
     <input id="memoSearch" type="search" placeholder="메모 찾기" aria-label="메모 찾기" hidden>
     <div id="memoList"></div>
+  </section>
+  <section id="towerView" aria-label="지식 탑" hidden>
+    <div class="towertop"><button type="button" class="btn plain small" id="towerBack">‹ 공부함</button><p id="towerCm"></p><p id="towerAs"></p></div>
+    <div id="pile"><p class="say" id="towerSay"></p><img id="towerDog" src="sprites/main.webp" alt=""><div id="stack"></div></div>
+    <button type="button" class="btn" id="towerSend">내 지식 탑 보내기</button><p class="muted" id="towerNote">보내는 그림에는 책 제목이 안 나와요.</p>
   </section>
   <section id="learnView" aria-label="배울 것" hidden><div class="seg" id="learnTabs"></div><div id="learnList"></div></section>
   <section id="detailView" aria-label="한 줄 정리" hidden></section>

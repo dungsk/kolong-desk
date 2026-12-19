@@ -38,6 +38,14 @@ export function nextLesson(lessons, items) {
   const have = new Set(items.map(i => i.key)), left = lessons.filter(l => !have.has('money:' + l.id));
   return { lesson: left[0], solved: lessons.length - left.length };
 }
+// Every finished line is a book, the newest on top; a longer line makes a thicker one. What is due again sticks out of the pile.
+export function towerOf(items, t) {
+  const books = studyLists(items, t).done.map(i => ({ key: i.key, title: i.q || i.title || i.url || '제목 없는 책', line: i.line, at: i.doneAt, mm: 8 + Math.min(24, Math.floor((i.line || '').length / 3)), due: !!i.due && i.due <= t }));
+  return { books, cm: books.reduce((a, b) => a + b.mm, 0) / 10, due: books.filter(b => b.due).length };
+}
+// things to outgrow, in cm
+export const TALL = [[3, '붕어빵 한 마리'], [11, '두루마리 휴지'], [23, '라면 냄비'], [45, '의자'], [72, '책상'], [100, '펭귄'], [180, '냉장고'], [300, '농구 골대'], [500, '기린'], [1000, '전봇대']];
+export function standsAs(cm) { const k = TALL.findLastIndex(x => x[0] <= cm), next = TALL[k + 1]; return { over: k < 0 ? '' : TALL[k][1], next: next ? next[1] : '', left: next ? Math.round((next[0] - cm) * 10) / 10 : 0 }; }
 // what the meadow shows on its study button; it counts due ones itself, so it stays right on later days
 export const summary = items => ({ todo: items.filter(i => i.state !== 'done').length, due: items.filter(i => i.state === 'done' && i.due).map(i => i.due) });
 export function studySay({ watch, due, done }) {
